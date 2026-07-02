@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МеталлСтеллаж — Продажа металлических стеллажей MS Standart | Igor Golubev</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0e1a;
+            --secondary: #151b2e;
+            --accent: #00ff88;
+            --accent-2: #00d4ff;
+            --warning: #ff6b35;
+            --text: #e0e6f0;
+            --border: rgba(0, 255, 136, 0.3);
+        }
+
+        body {
+            font-family: 'Courier New', 'Consolas', monospace;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Сетка на фоне */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent);
+            letter-spacing: 3px;
+        }
+
+        .logo::before {
+            content: '▸ ';
+            color: var(--accent-2);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            transition: 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent);
+        }
+
+        nav a::before {
+            content: '[';
+            color: var(--accent-2);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        nav a::after {
+            content: ']';
+            color: var(--accent-2);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        nav a:hover::before,
+        nav a:hover::after {
+            opacity: 1;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 100px 50px 50px;
+            background: radial-gradient(ellipse at center, #1a2540 0%, var(--primary) 70%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 1200px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            text-shadow: 0 0 30px var(--accent);
+            letter-spacing: 5px;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--accent-2);
+        }
+
+        .terminal-box {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 800px;
+            text-align: left;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--warning);
+        }
+
+        .terminal-dot:nth-child(2) { background: #ffaa00; }
+        .terminal-dot:nth-child(3) { background: var(--accent); }
+
+        .terminal-line {
+            margin: 10px 0;
+            color: var(--accent);
+        }
+
+        .terminal-line::before {
+            content: '$ ';
+            color: var(--accent-2);
+        }
+
+        .author-badge {
+            display: inline-block;
+            padding: 15px 40px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 5px;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .author-badge strong {
+            color: var(--accent);
+            font-size: 1.4rem;
+        }
+
+        /* Секции */
+        section {
+            padding: 100px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--accent);
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '// ';
+            color: var(--accent-2);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            margin: 20px auto;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* Преимущества */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(21, 27, 46, 0.8);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 40px 30px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: 0.6s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3);
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Каталог */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: rgba(21, 27, 46, 0.9);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            color: var(--accent-2);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .product-specs {
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .product-specs div {
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .product-specs span:first-child {
+            color: #888;
+        }
+
+        .product-specs span:last-child {
+            color: var(--text);
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent);
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .product-price::after {
+            content: ' ₽';
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        /* Калькулятор */
+        .calculator {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(21, 27, 46, 0.9);
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.3);
+        }
+
+        .calc-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: var(--accent-2);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--border);
+            border-radius: 5px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .calc-result {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .calc-result h3 {
+            color: var(--accent-2);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .calc-total {
+            font-size: 3rem;
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--accent);
+            margin: 20px 0;
+        }
+
+        .calc-total::after {
+            content: ' ₽';
+            font-size: 1.5rem;
+        }
+
+        .calc-details {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .calc-details div {
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: rgba(0, 255, 136, 0.05);
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            padding: 50px;
+            text-align: center;
+            border-top: 2px solid var(--accent);
+            position: relative;
+            z-index: 10;
+        }
+
+        footer .signature {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        footer .signature strong {
+            color: var(--accent);
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px var(--accent);
+        }
+
+        /* Анимация сканлайнов */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 136, 0.02) 50%
+            );
+            background-size: 100% 4px;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { padding: 15px 20px; }
+            nav ul { gap: 15px; font-size: 0.9rem; }
+            section { padding: 60px 20px; }
+            .calculator { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="logo">МЕТАЛЛСТЕЛЛАЖ</div>
+        <ul>
+            <li><a href="#home">ГЛАВНАЯ</a></li>
+            <li><a href="#features">ПРЕИМУЩЕСТВА</a></li>
+            <li><a href="#catalog">КАТАЛОГ</a></li>
+            <li><a href="#calculator">КАЛЬКУЛЯТОР</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>МЕТАЛЛИЧЕСКИЕ Стеллажи</h1>
+            <p class="subtitle">MS STANDART — НАДЁЖНОСТЬ И КАЧЕСТВО</p>
+            
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <div class="terminal-dot"></div>
+                    <div class="terminal-dot"></div>
+                    <div class="terminal-dot"></div>
+                </div>
+                <div class="terminal-line">system.load_catalog("MS_Standart")</div>
+                <div class="terminal-line">price.calculate(discount=1%)</div>
+                <div class="terminal-line">status: "Готово к отгрузке"</div>
+                <div class="terminal-line">quality: "Сертифицировано ГОСТ"</div>
+            </div>
+
+            <div class="author-badge">
+                Разработал: <strong>IGOR GOLUBEV</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section id="features">
+        <h2 class="section-title">ПРЕИМУЩЕСТВА</h2>
+        <div class="features">
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>БЫСТРАЯ СБОРКА</h3>
+                <p>Болтовое соединение позволяет собрать стеллаж за 15 минут без сварки и специального инструмента</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <h3>ВЫСОКАЯ НАГРУЗКА</h3>
+                <p>До 100 кг на одну полку и до 500 кг на весь стеллаж. Усиленная конструкция</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔧</span>
+                <h3>МОДУЛЬНОСТЬ</h3>
+                <p>Возможность наращивания и переконфигурации. Регулируемые полки по высоте</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">✨</span>
+                <h3>ПОЛИМЕРНОЕ ПОКРЫТИЕ</h3>
+                <p>Защита от коррозии, царапин и внешних воздействий. Долговечность на десятилетия</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📦</span>
+                <h3>КОМПАКТНАЯ ДОСТАВКА</h3>
+                <p>Разборная конструкция в плоской упаковке. Экономия на транспортировке</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💰</span>
+                <h3>ЦЕНЫ НИЖЕ РЫНКА</h3>
+                <p>Прямые поставки от производителя.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog">
+        <h2 class="section-title">КАТАЛОГ СТЕЛЛАЖЕЙ</h2>
+        <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- Калькулятор -->
+    <section id="calculator">
+        <h2 class="section-title">ОНЛАЙН КАЛЬКУЛЯТОР</h2>
+        <div class="calculator">
+            <div class="calc-form">
+                <div class="form-group">
+                    <label>ВЫСОТА (мм)</label>
+                    <select id="calcHeight">
+                        <option value="1200">1200</option>
+                        <option value="1600">1600</option>
+                        <option value="1850" selected>1850</option>
+                        <option value="2000">2000</option>
+                        <option value="2200">2200</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ШИРИНА (мм)</label>
+                    <select id="calcWidth">
+                        <option value="600">600</option>
+                        <option value="700" selected>700</option>
+                        <option value="1000">1000</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ГЛУБИНА (мм)</label>
+                    <select id="calcDepth">
+                        <option value="200">200</option>
+                        <option value="300" selected>300</option>
+                        <option value="400">400</option>
+                        <option value="500">500</option>
+                        <option value="600">600</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>КОЛИЧЕСТВО ПОЛОК</label>
+                    <select id="calcShelves">
+                        <option value="3">3</option>
+                        <option value="4" selected>4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>КОЛИЧЕСТВО ШТУК</label>
+                    <input type="number" id="calcQuantity" value="1" min="1" max="100">
+                </div>
+            </div>
+
+            <button class="btn" onclick="calculatePrice()">РАССЧИТАТЬ СТОИМОСТЬ</button>
+
+            <div class="calc-result" id="calcResult" style="display: none;">
+                <h3>РЕЗУЛЬТАТ РАСЧЁТА</h3>
+                <div class="calc-total" id="calcTotal">0</div>
+                <div class="calc-details" id="calcDetails"></div>
+                <button class="btn" style="margin-top: 20px;" onclick="orderNow()">ОФОРМИТЬ ЗАКАЗ</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="signature">
+            © 2026 | Проект разработан: <strong>Голубев Игорь</strong>
+        </div>
+        <p>МЕТАЛЛСТЕЛЛАЖ — Профессиональные решения для хранения</p>
+        <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">
+            Цены указаны с учётом Вашей скидки от рекомендованной розничной цены
+        </p>
+    </footer>
+
+    <script>
+        // Данные о стеллажах с ценами на 1% ниже источника
+        const products = [
+            { name: "MS 120/60х20/4", height: 1200, width: 600, depth: 200, shelves: 4, price: 2138 },
+            { name: "MS 160/70х30/3", height: 1600, width: 700, depth: 300, shelves: 3, price: 2356 },
+            { name: "MS 185/70х30/3", height: 1850, width: 700, depth: 300, shelves: 3, price: 2515 },
+            { name: "MS 160/70х40/3", height: 1600, width: 700, depth: 400, shelves: 3, price: 2633 },
+            { name: "MS 160/100х30/3", height: 1600, width: 1000, depth: 300, shelves: 3, price: 2683 },
+            { name: "MS 160/70х30/4", height: 1600, width: 700, depth: 300, shelves: 4, price: 2812 },
+            { name: "MS 160/70х50/3", height: 1600, width: 700, depth: 500, shelves: 3, price: 2851 },
+            { name: "MS 185/70х30/4", height: 1850, width: 700, depth: 300, shelves: 4, price: 2970 },
+            { name: "MS 200/70х30/4", height: 2000, width: 700, depth: 300, shelves: 4, price: 3069 },
+            { name: "MS 160/100х40/3", height: 1600, width: 1000, depth: 400, shelves: 3, price: 3069 },
+            { name: "MS 160/70х40/4", height: 1600, width: 700, depth: 400, shelves: 4, price: 3178 },
+            { name: "MS 160/100х30/4", height: 1600, width: 1000, depth: 300, shelves: 4, price: 3247 },
+            { name: "MS 160/70х60/3", height: 1600, width: 700, depth: 600, shelves: 3, price: 3267 },
+            { name: "MS 220/70х30/4", height: 2200, width: 700, depth: 300, shelves: 4, price: 3326 },
+            { name: "MS 185/70х40/4", height: 1850, width: 700, depth: 400, shelves: 4, price: 3336 },
+            { name: "MS 160/100х50/3", height: 1600, width: 1000, depth: 500, shelves: 3, price: 3396 },
+            { name: "MS 185/100х30/4", height: 1850, width: 1000, depth: 300, shelves: 4, price: 3406 },
+            { name: "MS 185/70х30/5", height: 1850, width: 700, depth: 300, shelves: 5, price: 3416 },
+            { name: "MS 200/70х40/4", height: 2000, width: 700, depth: 400, shelves: 4, price: 3435 },
+            { name: "MS 160/70х50/4", height: 1600, width: 700, depth: 500, shelves: 4, price: 3465 },
+            { name: "MS 200/100х30/4", height: 2000, width: 1000, depth: 300, shelves: 4, price: 3505 }
+        ];
+
+        // Генерация каталога
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-specs">
+                        <div><span>Размеры (В×Ш×Г):</span><span>${p.height}×${p.width}×${p.depth} мм</span></div>
+                        <div><span>Количество полок:</span><span>${p.shelves}</span></div>
+                        <div><span>Нагрузка на полку:</span><span>100 кг</span></div>
+                        <div><span>Макс. нагрузка:</span><span>500 кг</span></div>
+                    </div>
+                    <div class="product-price">${p.price.toLocaleString('ru-RU')}</div>
+                    <button class="btn" onclick="addToCart('${p.name}', ${p.price})">В КОРЗИНУ</button>
+                </div>
+            `).join('');
+        }
+
+        // Калькулятор
+        function calculatePrice() {
+            const height = parseInt(document.getElementById('calcHeight').value);
+            const width = parseInt(document.getElementById('calcWidth').value);
+            const depth = parseInt(document.getElementById('calcDepth').value);
+            const shelves = parseInt(document.getElementById('calcShelves').value);
+            const quantity = parseInt(document.getElementById('calcQuantity').value);
+
+            // Поиск подходящей модели
+            let product = products.find(p => 
+                p.height === height && 
+                p.width === width && 
+                p.depth === depth && 
+                p.shelves === shelves
+            );
+
+            if (!product) {
+                // Если точной модели нет, берём ближайшую
+                product = products.reduce((prev, curr) => {
+                    const prevDiff = Math.abs(prev.height - height) + Math.abs(prev.width - width) + Math.abs(prev.depth - depth);
+                    const currDiff = Math.abs(curr.height - height) + Math.abs(curr.width - width) + Math.abs(curr.depth - depth);
+                    return currDiff < prevDiff ? curr : prev;
+                });
+            }
+
+            const totalPrice = product.price * quantity;
+            const basePrice = Math.round(product.price / 0.99);
+
+            document.getElementById('calcResult').style.display = 'block';
+            document.getElementById('calcTotal').textContent = totalPrice.toLocaleString('ru-RU');
+            
+            document.getElementById('calcDetails').innerHTML = `
+                <div><span>Модель:</span><span>${product.name}</span></div>
+                <div><span>Размеры:</span><span>${height}×${width}×${depth} мм</span></div>
+                <div><span>Полок:</span><span>${shelves}</span></div>
+                <div><span>Цена за 1 шт:</span><span>${product.price.toLocaleString('ru-RU')} ₽</span></div>
+                <div><span>РРЦ (без скидки):</span><span>${basePrice.toLocaleString('ru-RU')} ₽</span></div>
+                <div><span>Ваша скидка:</span><span style="color: var(--accent);">1%</span></div>
+                <div><span>Количество:</span><span>${quantity} шт</span></div>
+                <div><span>Итого:</span><span style="color: var(--accent); font-weight: bold;">${totalPrice.toLocaleString('ru-RU')} ₽</span></div>
+            `;
+
+            document.getElementById('calcResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function addToCart(name, price) {
+            alert(`✓ Товар "${name}" добавлен в корзину\nЦена: ${price.toLocaleString('ru-RU')} ₽`);
+        }
+
+        function orderNow() {
+            alert('✓ Заказ оформлен!\nНаш менеджер свяжется с вами в ближайшее время.\n\nСпасибо за выбор МЕТАЛЛСТЕЛЛАЖ!');
+        }
+
+        // Плавная прокрутка
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Инициализация
+        renderCatalog();
+    </script>
+</body>
+</html>
